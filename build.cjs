@@ -31,8 +31,7 @@ function parseWorks(input, {onMissingImage=()=>{}}={}) {
     try {
       validateURL(entry.url);
       if(entry.image && !validateURL(entry.image,true)) {
-        onMissingImage(`works.txt:${start}: 画像が見つかりません: src/${entry.image}（画像なしで掲載）`);
-        delete entry.image;
+        onMissingImage(`works.txt:${start}: 画像が見つかりません: src/${entry.image}（画像URLを維持し、公開先の既存ファイルを参照）`);
       }
     } catch(e){throw Error(`works.txt:${start}: ${e.message}`)}
     groups[category].push(entry);entry={};

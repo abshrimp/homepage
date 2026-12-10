@@ -49,7 +49,7 @@ test('local thumbnails resolve to published paths',()=>{
  assert.ok(fixture.includes(`src="${existing}"`));
  assert.equal(workList(fixture).itemListElement[0].item.image,`https://ebii.net/${existing}`);
 });
-test('missing or omitted thumbnails keep works and omit broken images',()=>{
+test('missing thumbnails retain URLs; omitted thumbnails omit image markup',()=>{
  const warnings=[];
  const missing='thumbnails/__missing-test-thumbnail__.webp';
  for(const image of [missing,'img/__missing-test-thumbnail__.webp','',null]){
@@ -58,8 +58,15 @@ test('missing or omitted thumbnails keep works and omit broken images',()=>{
   const html=render(groups,template,schema());
   assert.equal(groups.music.length,1);
   assert.equal(workList(html).numberOfItems,1);
-  assert.ok(!Object.hasOwn(workList(html).itemListElement[0].item,'image'));
-  assert.doesNotMatch(html,/<a class="work-link"[^>]*>\s*<img/);
+  const item=workList(html).itemListElement[0].item;
+  if(image){
+   assert.equal(groups.music[0].image,image);
+   assert.equal(item.image,`https://ebii.net/${image}`);
+   assert.ok(html.includes(`<img src="${image}"`));
+  }else{
+   assert.ok(!Object.hasOwn(item,'image'));
+   assert.doesNotMatch(html,/<a class="work-link"[^>]*>\s*<img/);
+  }
   assert.ok(html.includes('A &amp; &lt;B&gt;'));
  }
  assert.equal(warnings.length,2);
@@ -90,7 +97,11 @@ test('opening artwork survives minification and compressed assets match original
  const root=path.join(__dirname,'dist');
  const html=read('dist/index.html');
  for(const w of Object.values(parseWorks(data)).flat().filter(w=>w.image?.startsWith('thumbnails/'))){
-   assert.deepEqual(fs.readFileSync(path.join(root,w.image)),fs.readFileSync(path.join(__dirname,'src',w.image)));
+   const source=path.join(__dirname,'src',w.image);
+   if(fs.statSync(source,{throwIfNoEntry:false})?.isFile()){
+     assert.deepEqual(fs.readFileSync(path.join(root,w.image)),fs.readFileSync(source));
+   }
+   assert.ok(html.includes(w.image));
  }
  assert.ok(html.startsWith('<!DOCTYPE html>\n'+art+'\n<html'));
  for(const file of ['css/site.css','js/boot.js','js/site.js']){
