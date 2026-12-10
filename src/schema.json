@@ -1,0 +1,49 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://ebii.net/#website",
+      "url": "https://ebii.net/",
+      "name": "エイビーのサイト",
+      "alternateName": "ebii.net",
+      "inLanguage": "ja",
+      "publisher": {
+        "@id": "https://ebii.net/#person"
+      }
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": "https://ebii.net/#webpage",
+      "url": "https://ebii.net/",
+      "name": "エイビーのサイト",
+      "description": "いろいろなものを作る甲殻類クリエイター・エイビーの公式サイト。音楽制作、Webサービス・ゲーム開発、鉄道・旅行などなど。",
+      "inLanguage": "ja",
+      "isPartOf": {
+        "@id": "https://ebii.net/#website"
+      },
+      "mainEntity": {
+        "@id": "https://ebii.net/#person"
+      }
+    },
+    {
+      "@type": "Person",
+      "@id": "https://ebii.net/#person",
+      "name": "エイビー",
+      "alternateName": "ebii_net",
+      "url": "https://ebii.net/",
+      "image": "https://ebii.net/img/icon.webp",
+      "description": "自称甲殻類クリエイター。好きなことを気の向くままに。",
+      "sameAs": [
+        "https://x.com/ebii_net",
+        "https://www.youtube.com/@ebii_net",
+        "https://www.nicovideo.jp/user/117623168/video",
+        "https://www.instagram.com/ebii_net",
+        "https://www.tiktok.com/@ebii_net",
+        "https://note.com/ebii_net",
+        "https://zenn.dev/abshrimp",
+        "https://github.com/abshrimp"
+      ]
+    }
+  ]
+}

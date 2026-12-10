@@ -1,0 +1,48 @@
+# 作品一覧（UTF-8）
+# カテゴリー内で空行を挟んで作品を追加・並べ替え。subtitle は任意。
+# image は https://... または src/ 内の thumbnails/... を指定。
+
+[Music]
+title = ポスト・エピローグ
+description = 本当のルーキー祭2026春参加楽曲
+url = https://www.nicovideo.jp/watch/sm46223577
+image = thumbnails/epilogue.webp
+
+title = ただCreation
+description = ボカコレ2026冬参加楽曲
+url = https://www.nicovideo.jp/watch/sm45980321
+image = thumbnails/creation.webp
+
+[Development]
+title = 全人類しりとり
+description = 全人類参加型の24時間開催しりとり
+url = https://shirito.li/
+image = thumbnails/shiritori.webp
+
+title = 万博当日予約状況
+description = 大阪・関西万博2025の当日予約状況をリアルタイムで確認できた非公式サイト
+url = https://expo.ebii.net/
+image = thumbnails/expo.webp
+
+title = GeoSeeker
+description = 市町村による絞り込みやランキング機能を備えた無料の地理当てゲーム
+url = https://geoseeker.ebii.net/
+image = thumbnails/geoseeker.webp
+
+[Travel]
+title = 裏技フリーきっぷで行く四国絶景鉄道旅
+description = 大阪発、四国を一周する2泊2日の鉄道旅行動画
+url = https://www.youtube.com/watch?v=EKPDKLNiciY
+image = https://i.ytimg.com/vi/EKPDKLNiciY/hqdefault.jpg
+
+[Other Works]
+title = コード進行DATABASE
+description = コード進行の検索・閲覧サービス
+url = https://chord.ebii.net/
+image = thumbnails/chord.webp
+
+title = Rank334
+description = Twitterの「334」を集計するBOT
+url = https://x.com/Rank334
+image = thumbnails/334ranker.webp
+

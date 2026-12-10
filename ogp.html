@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>エイビーのサイト — OGP撮影用</title>
+  <link rel="stylesheet" href="node_modules/@fontsource/dotgothic16/400.css">
+  <link rel="stylesheet" href="node_modules/@fontsource/montserrat/600.css">
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #011a5c; }
+    #capture { position: relative; isolation: isolate; width: 1200px; height: 630px; overflow: hidden; background: #011a5c; color: #f2faff; }
+    #ocean { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #capture::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(90deg, rgba(1,14,64,.48), rgba(1,14,64,.18) 48%, transparent 72%); }
+    .copy { position: absolute; z-index: 2; left: 92px; top: 50%; transform: translateY(-50%); }
+    h1 { margin: 0; font-family: 'DotGothic16', 'Hiragino Kaku Gothic ProN', 'Noto Sans CJK JP', sans-serif; font-weight: 400; font-size: 120px; line-height: 1.5; letter-spacing: 1.3rem; text-shadow: 0 0 20px rgba(120,210,255,.28); }
+    h1 span { display: block; }
+    h1 span:last-child { color: #85f5ff; }
+    .domain { margin: 30px 0 0 5px; font: 600 27px/1.2 Montserrat, sans-serif; letter-spacing: .24em; color: #ddf2ff; }
+    #error { margin: 20px; color: white; font: 16px/1.7 sans-serif; }
+  </style>
+</head>
+<body>
+  <main id="capture" aria-busy="true">
+    <canvas id="ocean" width="1200" height="630" aria-hidden="true"></canvas>
+    <div class="copy">
+      <h1><span>エイビー</span><span>のサイト</span></h1>
+      <p class="domain">ebii.net</p>
+    </div>
+  </main>
+  <p id="error" hidden></p>
+  <script>
+    // A still composition of the site's existing LED atlas, framed for 1200×630.
+    const capture = document.getElementById('capture');
+    const canvas = document.getElementById('ocean');
+    const error = document.getElementById('error');
+    const atlas = new Image();
+    atlas.onload = async () => {
+      try {
+        const scene = document.createElement('canvas');
+        scene.width = 279; scene.height = 147;
+        const ctx = scene.getContext('2d', { willReadFrequently: true });
+        ctx.imageSmoothingEnabled = false;
+        ctx.drawImage(atlas, 0, 0, 279, 157, 0, -5, 279, 157);
+        const sprite = (ax, ay, w, h, x, y) => ctx.drawImage(atlas, ax, ay, w, h, x, y, w, h);
+        sprite(0, 157, 32, 59, 141, 19);  // bubbles
+        sprite(32, 157, 32, 44, 242, 39); // jellyfish
+        sprite(64, 157, 19, 27, 235, 89);
+        sprite(83, 157, 15, 18, 216, 115);
+        sprite(98, 157, 17, 10, 70, 119); // fish
+        sprite(115, 157, 17, 9, 48, 125);
+        sprite(132, 157, 15, 8, 89, 130);
+        sprite(147, 157, 85, 65, 163, 67); // main character
+        const { data } = ctx.getImageData(0, 0, 279, 147);
+        const out = canvas.getContext('2d');
+        const dx = canvas.width / scene.width, dy = canvas.height / scene.height;
+        out.drawImage(scene, 0, 0, canvas.width, canvas.height);
+        out.fillStyle = 'rgba(1,12,54,.25)';
+        out.fillRect(0, 0, canvas.width, canvas.height);
+        for (let y = 0; y < scene.height; y++) {
+          for (let x = 0; x < scene.width; x++) {
+            const i = (y * scene.width + x) * 4;
+            const [r,g,b] = [data[i],data[i+1],data[i+2]];
+            const e = Math.max(0, Math.min(1, ((.35*r+.5*g+.15*b)/255-.17)/.5));
+            const bright = 1.05 + .6*e;
+            out.fillStyle = `rgb(${Math.min(255,r*bright)},${Math.min(255,g*bright)},${Math.min(255,b*bright)})`;
+            out.beginPath();
+            out.arc((x+.5)*dx, (y+.5)*dy, Math.min(dx,dy)*(.2+.27*Math.pow(e,.7)), 0, 2*Math.PI);
+            out.fill();
+          }
+        }
+        if (document.fonts) await document.fonts.ready;
+        capture.setAttribute('aria-busy', 'false');
+      } catch (e) {
+        error.textContent = e.message || '撮影ページを描画できませんでした。';
+        error.hidden = false;
+      }
+    };
+    atlas.onerror = () => { error.textContent = '背景素材を読み込めませんでした。'; error.hidden = false; };
+    atlas.src = 'src/img/led-atlas.webp';
+  </script>
+</body>
+</html>
