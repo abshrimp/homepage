@@ -19,15 +19,20 @@ description = 全人類参加型の24時間開催しりとり
 url = https://shirito.li/
 image = thumbnails/shiritori.webp
 
-title = 万博当日予約状況
-description = 大阪・関西万博2025の当日予約状況をリアルタイムで確認できた非公式サイト
-url = https://expo.ebii.net/
-image = thumbnails/expo.webp
+title = 源単
+description = 語源から英単語を学べるサイト。高校時代に制作
+url = https://abshrimp.github.io/word/
+image = thumbnails/word.webp
 
 title = GeoSeeker
-description = 市町村による絞り込みやランキング機能を備えた無料の地理当てゲーム
+description = 市町村絞り込みやランキング機能を備えた無料の地理当てゲーム
 url = https://geoseeker.ebii.net/
 image = thumbnails/geoseeker.webp
+
+title = Gobblet Gobblers AI
+description = Gobblet Gobblers の AI と戦うゲーム
+url = https://gobblet.ebii.net/
+image = thumbnails/gobblet.webp
 
 [Travel]
 title = 裏技フリーきっぷで行く四国絶景鉄道旅
@@ -36,6 +41,11 @@ url = https://www.youtube.com/watch?v=EKPDKLNiciY
 image = https://i.ytimg.com/vi/EKPDKLNiciY/hqdefault.jpg
 
 [Other Works]
+title = 万博当日予約状況
+description = 大阪・関西万博2025の当日予約状況をリアルタイムで確認できた非公式サイト
+url = https://expo.ebii.net/
+image = thumbnails/expo.webp
+
 title = コード進行DATABASE
 description = コード進行の検索・閲覧サービス
 url = https://chord.ebii.net/
